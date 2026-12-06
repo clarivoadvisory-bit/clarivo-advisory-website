@@ -98,8 +98,8 @@ input, textarea, select { font-family: inherit; }
 .nav-link-web:hover { background: rgba(2, 132, 199, 0.22); color: #0369a1; }
 .nav-link-pharma { font-weight: 700; color: #047857; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); }
 .nav-link-pharma:hover { background: rgba(16, 185, 129, 0.22); color: #065f46; }
-.nav-link-cortex { font-weight: 700; color: #b45309; background: rgba(244, 180, 0, 0.14); border: 1px solid rgba(244, 180, 0, 0.35); }
-.nav-link-cortex:hover { background: rgba(244, 180, 0, 0.25); color: #78350f; }
+.nav-link-medical { font-weight: 700; color: #0f766e; background: rgba(15, 118, 110, 0.12); border: 1px solid rgba(15, 118, 110, 0.32); }
+.nav-link-medical:hover { background: rgba(15, 118, 110, 0.22); color: #115e59; }
 .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .nav-whatsapp, .nav-linkedin { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: var(--text-secondary); border-radius: var(--radius-sm); transition: color var(--transition), background var(--transition); }
 .nav-whatsapp:hover { color: #25D366; background: #F0FFF4; }
@@ -613,10 +613,10 @@ input, textarea, select { font-family: inherit; }
     background: rgba(52, 211, 153, 0.18) !important; 
     border-color: rgba(52, 211, 153, 0.4) !important; 
   }
-  .nav-link-cortex { 
-    color: #fbbf24 !important; 
-    background: rgba(251, 191, 36, 0.18) !important; 
-    border-color: rgba(251, 191, 36, 0.4) !important; 
+  .nav-link-medical { 
+    color: #5eead4 !important; 
+    background: rgba(15, 118, 110, 0.24) !important; 
+    border-color: rgba(94, 234, 212, 0.45) !important; 
   }
 
   /* Hamburger Icon Contrast */

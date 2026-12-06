@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Medical Tourism &amp; Patient Concierge | Clarivo Advisory</title>
+  <meta name="description" content="End-to-end international medical tourism facilitation with accredited multi-specialty hospital tie-ups in India for patients from Africa, UAE, GCC, and worldwide. Medical visas, treatment estimates, and VIP concierge by Clarivo Advisory.">
+  <meta name="keywords" content="medical tourism India, Africa to India medical treatment, UAE patients India hospitals, international patient concierge, cardiac surgery India, organ transplant India, oncology treatment India, Clarivo Advisory">
+  <meta property="og:title" content="International Medical Tourism &amp; Patient Concierge | Clarivo Advisory">
+  <meta property="og:description" content="Direct accredited hospital tie-ups for international patients from Africa, UAE &amp; worldwide — single-window clinical opinions, medical visas, and VIP care.">
+  <meta property="og:image" content="./assets/medical-tourism-hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root {
+      --mt-teal: #0f766e;
+      --mt-teal-light: rgba(15, 118, 110, 0.1);
+      --mt-gold: #b45309;
+      --mt-navy: #0f172a;
+      --mt-border: #e2e8f0;
+    }
+
+    .mt-hero {
+      padding: 136px 0 84px;
+      background: radial-gradient(circle at 85% 15%, rgba(15, 118, 110, 0.08) 0%, transparent 55%),
+                  radial-gradient(circle at 12% 85%, rgba(244, 180, 0, 0.08) 0%, transparent 55%),
+                  #ffffff;
+      border-bottom: 1px solid var(--mt-border);
+    }
+
+    .mt-hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .mt-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: var(--mt-teal-light);
+      border: 1px solid rgba(15, 118, 110, 0.28);
+      color: var(--mt-teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .mt-headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.16;
+      color: var(--mt-navy);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .mt-headline span {
+      color: var(--mt-gold);
+    }
+
+    .mt-subheadline {
+      font-size: 1.06rem;
+      color: #475569;
+      line-height: 1.68;
+      margin-bottom: 32px;
+    }
+
+    .mt-hero-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--mt-border);
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+    }
+
+    .mt-hero-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mt-card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.92), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .mt-stats-bar {
+      padding: 42px 0;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--mt-border);
+    }
+
+    .mt-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .mt-stat-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--mt-navy);
+      margin-bottom: 6px;
+    }
+
+    .mt-stat-label {
+      font-size: 0.78rem;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .mt-section {
+      padding: 84px 0;
+    }
+
+    .mt-section-alt {
+      background: #f8fafc;
+      border-top: 1px solid var(--mt-border);
+      border-bottom: 1px solid var(--mt-border);
+    }
+
+    .mt-section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 52px;
+    }
+
+    .mt-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      color: var(--mt-navy);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .mt-section-desc {
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .mt-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .mt-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .mt-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .mt-card {
+      background: #ffffff;
+      border: 1px solid var(--mt-border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .mt-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(15, 118, 110, 0.4);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .mt-card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--mt-teal-light);
+      color: var(--mt-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+    }
+
+    .mt-card h3 {
+      color: var(--mt-navy);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .mt-card p {
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .mt-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mt-list li {
+      position: relative;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 0.87rem;
+      margin-bottom: 7px;
+      line-height: 1.45;
+    }
+
+    .mt-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--mt-teal);
+      font-weight: 700;
+    }
+
+    .mt-step-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(244, 180, 0, 0.14);
+      color: var(--mt-gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .mt-visual-card {
+      background: #ffffff;
+      border: 1px solid var(--mt-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    }
+
+    .mt-visual-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mt-visual-body {
+      padding: 26px;
+    }
+
+    .mt-visual-body h3 {
+      font-size: 1.2rem;
+      color: var(--mt-navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .mt-visual-body p {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.62;
+    }
+
+    .mt-corridor-card {
+      background: #ffffff;
+      border: 1px solid var(--mt-border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+    }
+
+    .mt-corridor-flag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mt-teal);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .mt-cta-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+
+    .mt-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .mt-form-group {
+      margin-bottom: 16px;
+    }
+
+    .mt-form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--mt-navy);
+      margin-bottom: 6px;
+    }
+
+    .mt-form-group input,
+    .mt-form-group select,
+    .mt-form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      color: var(--mt-navy);
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+
+    .mt-form-group input:focus,
+    .mt-form-group select:focus,
+    .mt-form-group textarea:focus {
+      outline: none;
+      border-color: var(--mt-teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    @media (max-width: 992px) {
+      .mt-hero { padding: 108px 0 60px; }
+      .mt-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .mt-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .mt-grid-3, .mt-grid-4, .mt-grid-2, .mt-form-grid { grid-template-columns: 1fr; }
+      .mt-cta-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="../" class="nav-logo" aria-label="Clarivo Advisory">
+        <span class="logo-mark">C</span>
+        <span class="logo-text">Clarivo <span>Advisory</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#home" class="nav-link">Home</a></li>
+        <li><a href="../#founder" class="nav-link">About</a></li>
+        <li><a href="../#services" class="nav-link">Services</a></li>
+        <li><a href="../web-development/" class="nav-link nav-link-web">Web Platforms</a></li>
+        <li><a href="../pharmaceutical-nutraceutical/" class="nav-link nav-link-pharma">Pharma Advisory</a></li>
+        <li><a href="./" class="nav-link nav-link-medical active">Medical Tourism</a></li>
+        <li><a href="../#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#enquiry" class="btn btn-gold nav-cta">Request Medical Opinion</a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="mt-hero">
+    <div class="container">
+      <div class="mt-hero-grid">
+        <div>
+          <div class="mt-eyebrow">🌍 Clarivo Medical Bridge · India &amp; Global</div>
+          <h1 class="mt-headline">Your Direct Bridge to <span>Accredited Hospitals in India</span></h1>
+          <p class="mt-subheadline">Clarivo Advisory connects international patients from <strong>Africa, UAE, GCC, and worldwide</strong> directly with <strong>NABH &amp; NABL accredited multi-specialty hospitals in India</strong>. We coordinate specialist report reviews, indicative hospital cost estimates, medical visa invitation letters, and arrival logistics — while all medical care and billing are handled directly by the hospital.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="#enquiry" class="btn btn-gold btn-lg">Get Free Cost Estimate &amp; Opinion</a>
+            <a href="#specialities" class="btn btn-ghost btn-lg">Explore Clinical Specialities</a>
+          </div>
+        </div>
+        <div>
+          <div class="mt-hero-card">
+            <img src="./assets/medical-tourism-hero.jpg" alt="International Patient Concierge at Accredited Multi-Specialty Hospital" class="mt-hero-img" />
+            <div class="mt-card-overlay">
+              <div>
+                <div style="color:#f59e0b;font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;">Clarivo Advisory</div>
+                <div style="color:#fff;font-weight:700;font-size:1.1rem;">Patient-to-Hospital Coordination Bridge</div>
+              </div>
+              <span style="background:rgba(15, 118, 110, 0.35);color:#5eead4;border:1px solid rgba(94, 234, 212, 0.45);padding:5px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;white-space:nowrap;">Africa · UAE · Global</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="mt-stats-bar">
+    <div class="container">
+      <div class="mt-stats-grid">
+        <div>
+          <div class="mt-stat-number">50+</div>
+          <div class="mt-stat-label">Medical &amp; Surgical Disciplines</div>
+        </div>
+        <div>
+          <div class="mt-stat-number">NABH</div>
+          <div class="mt-stat-label">&amp; NABL Accredited Partner Hospitals</div>
+        </div>
+        <div>
+          <div class="mt-stat-number">24–48h</div>
+          <div class="mt-stat-label">Target Specialist Opinion Turnaround</div>
+        </div>
+        <div>
+          <div class="mt-stat-number">Bridge</div>
+          <div class="mt-stat-label">Direct Patient-to-Hospital Coordination</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINICAL SPECIALITIES -->
+  <section class="mt-section" id="specialities">
+    <div class="container">
+      <div class="mt-section-header">
+        <div class="mt-eyebrow">🏥 Partner Hospital Capabilities</div>
+        <h2 class="mt-section-title">Core Clinical Specialities</h2>
+        <p class="mt-section-desc">Through our partner tie-ups with NABH &amp; NABL accredited multi-specialty hospitals, Clarivo connects you directly with experienced clinical teams across 50+ disciplines and helps you obtain an itemized estimate before you travel.</p>
+      </div>
+
+      <div class="mt-grid-3">
+        <div class="mt-card">
+          <div class="mt-card-icon">❤️</div>
+          <h3>Cardiac Sciences &amp; Surgery</h3>
+          <p>Comprehensive adult and paediatric cardiac care led by senior interventional cardiologists and cardiothoracic surgeons.</p>
+          <ul class="mt-list">
+            <li>Coronary Artery Bypass Grafting (CABG)</li>
+            <li>Valve Repair &amp; Replacement (TAVR / MVR)</li>
+            <li>Complex Angioplasty &amp; Pacemaker Implants</li>
+            <li>Congenital &amp; Paediatric Heart Surgery</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <div class="mt-card-icon">🎗️</div>
+          <h3>Oncology &amp; Bone Marrow Transplant</h3>
+          <p>Multidisciplinary tumour-board cancer treatment combining surgical precision, targeted therapy, and haematology.</p>
+          <ul class="mt-list">
+            <li>Medical, Surgical &amp; Radiation Oncology</li>
+            <li>Autologous &amp; Allogeneic Bone Marrow Transplant</li>
+            <li>Targeted Immunotherapy &amp; Chemotherapy</li>
+            <li>PET-CT Diagnostics &amp; Onco-Reconstruction</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <div class="mt-card-icon">🫀</div>
+          <h3>Solid Organ Transplants</h3>
+          <p>Dedicated high-volume transplant ICUs with strict infection-control protocols and donor-recipient coordination.</p>
+          <ul class="mt-list">
+            <li>Living-Donor Liver Transplant Programs</li>
+            <li>Renal / Kidney Transplant &amp; Nephrology</li>
+            <li>ABO-Incompatible &amp; Complex Transplants</li>
+            <li>Dedicated Post-Transplant Monitoring</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <div class="mt-card-icon">🦴</div>
+          <h3>Orthopaedics &amp; Joint Replacement</h3>
+          <p>Robotic-assisted joint reconstruction and sports injury rehabilitation designed for rapid mobility restoration.</p>
+          <ul class="mt-list">
+            <li>Robotic Total Knee &amp; Hip Replacement</li>
+            <li>Revision Joint Arthroplasty</li>
+            <li>Arthroscopy &amp; Ligament Reconstruction</li>
+            <li>Complex Trauma &amp; Limb Salvage</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <div class="mt-card-icon">🧠</div>
+          <h3>Neurosciences &amp; Spine Surgery</h3>
+          <p>High-precision neurosurgical and minimally invasive spinal interventions supported by neuro-navigation.</p>
+          <ul class="mt-list">
+            <li>Minimally Invasive Spine &amp; Disc Surgery</li>
+            <li>Brain Tumour &amp; Cerebrovascular Surgery</li>
+            <li>Stroke Emergency &amp; Neuro-Rehabilitation</li>
+            <li>Epilepsy &amp; Movement Disorder Care</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <div class="mt-card-icon">🤖</div>
+          <h3>Robotic &amp; Gastro Sciences</h3>
+          <p>Minimally invasive gastrointestinal care and <em>da Vinci X</em> robotic-assisted surgical systems supported by modular OTs and advanced ICUs (CRRT &amp; ECMO).</p>
+          <ul class="mt-list">
+            <li><em>da Vinci X</em> Robotic-Assisted Surgery</li>
+            <li>Gastroenterology &amp; Hepato-Biliary Care</li>
+            <li>Laparoscopic Urology &amp; Gynaecology</li>
+            <li>Modular Operation Theatres &amp; Critical Care</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- END-TO-END PATIENT JOURNEY -->
+  <section class="mt-section mt-section-alt">
+    <div class="container">
+      <div class="mt-section-header">
+        <div class="mt-eyebrow">✈️ How Clarivo Bridges Your Journey</div>
+        <h2 class="mt-section-title">Simple, Step-by-Step Coordination</h2>
+        <p class="mt-section-desc">Clarivo acts as your single point of coordination from home country enquiry to hospital admission and follow-up — keeping the process clear and straightforward.</p>
+      </div>
+
+      <div class="mt-grid-4" style="margin-bottom: 44px;">
+        <div class="mt-card">
+          <span class="mt-step-badge">Step 01 · Pre-Travel</span>
+          <h3>Opinion &amp; Medical Visa</h3>
+          <ul class="mt-list">
+            <li>Share your medical reports with Clarivo</li>
+            <li>Hospital specialist review &amp; video consult</li>
+            <li>Indicative cost estimate from the hospital</li>
+            <li>Hospital Medical Visa Invitation Letter</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <span class="mt-step-badge">Step 02 · Arrival</span>
+          <h3>Airport &amp; Lodging Setup</h3>
+          <ul class="mt-list">
+            <li>Airport pickup &amp; drop via hospital desk</li>
+            <li>Local transport guidance for appointments</li>
+            <li>Nearby hotel &amp; guest-house options</li>
+            <li>Scheduled admission coordination</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <span class="mt-step-badge">Step 03 · In-Hospital</span>
+          <h3>Hospital Desk &amp; Language</h3>
+          <ul class="mt-list">
+            <li>Hospital International Patient Lounge</li>
+            <li>Interpreter support on prior request</li>
+            <li>Dietary &amp; religious meal preferences</li>
+            <li>Currency exchange &amp; local assistance</li>
+          </ul>
+        </div>
+
+        <div class="mt-card">
+          <span class="mt-step-badge">Step 04 · Recovery</span>
+          <h3>FRRO &amp; Follow-Up</h3>
+          <ul class="mt-list">
+            <li>FRRO registration &amp; visa extension guidance</li>
+            <li>Post-discharge tele-follow-up coordination</li>
+            <li>Fit-to-fly clearance from treating doctor</li>
+            <li>Discharge summary &amp; records handover</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-grid-2">
+        <div class="mt-visual-card">
+          <img src="./assets/clinical-excellence.jpg" alt="Multi-specialty clinical board reviewing international patient diagnostics" />
+          <div class="mt-visual-body">
+            <h3>Pre-Arrival Specialist Review</h3>
+            <p>Before you book flights, Clarivo forwards your reports, MRI/CT scans, and history to the partner hospital's specialist team so you receive an indicative treatment plan, estimated stay duration, and cost outline upfront.</p>
+          </div>
+        </div>
+        <div class="mt-visual-card">
+          <img src="./assets/patient-concierge.jpg" alt="Private hospital recovery suite and attendant comfort" />
+          <div class="mt-visual-body">
+            <h3>Patient &amp; Attendant Comfort</h3>
+            <p>Traveling abroad for treatment is stressful for families. Clarivo coordinates with the hospital's international desk to help arrange private room preferences, nearby attendant lodging, interpreter support, and dietary requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIONAL CORRIDORS -->
+  <section class="mt-section">
+    <div class="container">
+      <div class="mt-section-header">
+        <div class="mt-eyebrow">🗺️ Priority International Corridors</div>
+        <h2 class="mt-section-title">Dedicated Desks for Africa, UAE &amp; Global Patients</h2>
+        <p class="mt-section-desc">Tailored facilitation pathways built around regional visa rules, flight connectivity, and language preferences.</p>
+      </div>
+
+      <div class="mt-grid-3">
+        <div class="mt-corridor-card">
+          <span class="mt-corridor-flag">🌍 Africa Medical Corridor</span>
+          <h3>East, West &amp; Central Africa</h3>
+          <p style="color:#475569;font-size:0.92rem;line-height:1.6;margin-bottom:14px;">Supporting patients from Kenya, Nigeria, Tanzania, Ethiopia, Uganda, Ghana, DRC, and Zambia with official Medical Visa invitation letters and transparent tertiary care estimates.</p>
+          <ul class="mt-list">
+            <li>Language interpretation &amp; travel guidance</li>
+            <li>Itemized pre-travel hospital cost estimates</li>
+            <li>Attendant lodging &amp; currency exchange help</li>
+          </ul>
+        </div>
+
+        <div class="mt-corridor-card">
+          <span class="mt-corridor-flag">🇦🇪 UAE &amp; GCC Corridor</span>
+          <h3>Dubai, Abu Dhabi &amp; Gulf States</h3>
+          <p style="color:#475569;font-size:0.92rem;line-height:1.6;margin-bottom:14px;">Direct short-haul flight connectivity from the UAE, Oman, Saudi Arabia, Kuwait, and Bahrain for specialist second opinions, robotic procedures, and complex care.</p>
+          <ul class="mt-list">
+            <li>Language interpreter assistance on request</li>
+            <li>Dietary &amp; religious meal coordination</li>
+            <li>Scheduled specialist appointments prior to arrival</li>
+          </ul>
+        </div>
+
+        <div class="mt-corridor-card">
+          <span class="mt-corridor-flag">🌐 UK, CIS &amp; Global Diaspora</span>
+          <h3>International &amp; Diaspora Patients</h3>
+          <p style="color:#475569;font-size:0.92rem;line-height:1.6;margin-bottom:14px;">Helping international patients access timely specialist opinions and planned procedures with full pre-travel coordination and post-discharge follow-up.</p>
+          <ul class="mt-list">
+            <li>Remote video consults before booking travel</li>
+            <li>Clear treatment &amp; stay duration estimates</li>
+            <li>Structured post-discharge tele-follow-up</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY SECTION -->
+  <section class="mt-section mt-section-alt" id="enquiry">
+    <div class="container">
+      <div class="mt-cta-box">
+        <div class="mt-form-grid">
+          <div>
+            <div class="mt-eyebrow">📞 International Patient Desk</div>
+            <h2 class="mt-section-title" style="text-align:left;">Request a Specialist Opinion &amp; Estimate</h2>
+            <p style="color:#475569;line-height:1.65;margin-bottom:24px;">Share the patient's country, required speciality, and brief medical summary. Our international facilitation desk coordinates with our accredited partner hospital specialists to share a clinical review, indicative cost estimate, and medical visa guidance within 24–48 business hours.</p>
+            <ul class="mt-list" style="margin-bottom:20px;">
+              <li>Direct bridge to NABH &amp; NABL accredited multi-specialty hospitals</li>
+              <li>Airport pickup &amp; drop coordination via hospital international desk</li>
+              <li>Hospital Medical Visa Invitation Letter &amp; FRRO guidance</li>
+              <li>Language interpretation &amp; dietary coordination on request</li>
+            </ul>
+            <p style="font-size:0.8rem;color:#64748b;line-height:1.55;margin-bottom:22px;"><em>Clear Role &amp; Clinical Transparency: Clarivo Advisory acts strictly as an international patient coordination bridge. We do not practice medicine or guarantee clinical outcomes. All medical opinions, treatments, and final hospital bills are issued directly by the accredited partner hospital and its doctors.</em></p>
+            <div style="padding:18px 20px;background:#ffffff;border:1px solid var(--mt-border);border-radius:12px;">
+              <div style="font-weight:700;color:var(--mt-navy);margin-bottom:6px;">Direct International Helpline</div>
+              <div style="font-size:0.9rem;color:#475569;line-height:1.7;">
+                WhatsApp / Phone: <strong>+91 76000 48237</strong><br />
+                Email: <strong>shiv@clarivoadvisory.com</strong><br />
+                Web: <strong>www.clarivoadvisory.com</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#ffffff;padding:30px;border-radius:16px;border:1px solid var(--mt-border);box-shadow:0 12px 30px rgba(15,23,42,0.05);">
+            <h3 style="color:var(--mt-navy);margin-bottom:18px;font-size:1.18rem;">Patient / Partner Enquiry Form</h3>
+            <form id="mtEnquiryForm">
+              <div class="mt-form-group">
+                <label for="mtName">Patient / Attendant Name</label>
+                <input type="text" id="mtName" name="name" placeholder="Full Name" required>
+              </div>
+              <div class="mt-form-group">
+                <label for="mtCountry">Country / Region</label>
+                <select id="mtCountry" name="country" required>
+                  <option value="Africa (Kenya / Nigeria / Tanzania / Other)">Africa (Kenya / Nigeria / Tanzania / Other)</option>
+                  <option value="UAE / GCC (Dubai / Abu Dhabi / Saudi / Oman)">UAE / GCC (Dubai / Abu Dhabi / Saudi / Oman)</option>
+                  <option value="UK / Europe / North America">UK / Europe / North America</option>
+                  <option value="CIS / South-East Asia / Other">CIS / South-East Asia / Other</option>
+                </select>
+              </div>
+              <div class="mt-form-group">
+                <label for="mtEnquiryType">Enquiry Type</label>
+                <select id="mtEnquiryType" name="enquiry_type" required>
+                  <option value="Consulting">Consulting</option>
+                  <option value="Medical Checkup">Medical Checkup</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="mt-form-group">
+                <label for="mtSpeciality">Clinical Speciality Required</label>
+                <select id="mtSpeciality" name="speciality" required>
+                  <option value="Cardiac Sciences & Surgery">Cardiac Sciences &amp; Surgery</option>
+                  <option value="Oncology & Bone Marrow Transplant">Oncology &amp; Bone Marrow Transplant</option>
+                  <option value="Liver / Kidney Organ Transplant">Liver / Kidney Organ Transplant</option>
+                  <option value="Orthopaedics & Joint Replacement">Orthopaedics &amp; Joint Replacement</option>
+                  <option value="Neurosciences & Spine Surgery">Neurosciences &amp; Spine Surgery</option>
+                  <option value="Robotic / Gastro Sciences">Robotic / Gastro Sciences</option>
+                  <option value="Hospital Partner / Referral Tie-Up">Hospital Partner / Referral Tie-Up</option>
+                </select>
+              </div>
+              <div class="mt-form-group">
+                <label for="mtContact">WhatsApp Number or Email</label>
+                <input type="text" id="mtContact" name="contact" placeholder="+254 / +971 / +44 or email@domain.com" required>
+              </div>
+              <div class="mt-form-group">
+                <label for="mtNotes">Brief Medical Requirement (Optional)</label>
+                <textarea id="mtNotes" name="notes" rows="3" placeholder="Diagnosis, preferred travel timeline, or interpreter needs..."></textarea>
+              </div>
+              <button type="submit" id="mtSubmitBtn" class="btn btn-gold btn-lg" style="width:100%;">Submit Enquiry to Shiv Kumar</button>
+              <div id="mtFormStatus" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:0.88rem;line-height:1.5;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../" class="nav-logo footer-logo">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Clarivo <span>Advisory</span></span>
+          </a>
+          <p class="footer-tagline">Strategic AI, Global Lead Generation, Medical Tourism Facilitation &amp; Trade Intelligence Advisory led by Shiv Kumar (25+ years global experience).</p>
+        </div>
+        <div class="footer-links-group">
+          <h4>Practice Areas</h4>
+          <ul>
+            <li><a href="./">Medical Tourism</a></li>
+            <li><a href="../pharmaceutical-nutraceutical/">Pharma Advisory</a></li>
+            <li><a href="../web-development/">Web Platforms</a></li>
+            <li><a href="../#services">Enterprise AI Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Contact Advisory</h4>
+          <p style="color:#94a3b8;font-size:0.84rem;line-height:1.7;">Email: shiv@clarivoadvisory.com<br>WhatsApp: +91 76000 48237<br>Web: www.clarivoadvisory.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Clarivo Advisory. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('nav-hamburger');
+      const links = document.getElementById('nav-links');
+      if (btn && links) {
+        btn.addEventListener('click', function () {
+          const isOpen = links.classList.toggle('open');
+          btn.classList.toggle('open', isOpen);
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      const form = document.getElementById('mtEnquiryForm');
+      const statusBox = document.getElementById('mtFormStatus');
+      const submitBtn = document.getElementById('mtSubmitBtn');
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const name = document.getElementById('mtName').value.trim();
+          const country = document.getElementById('mtCountry').value;
+          const enquiryType = document.getElementById('mtEnquiryType').value;
+          const spec = document.getElementById('mtSpeciality').value;
+          const contact = document.getElementById('mtContact').value.trim();
+          const notes = document.getElementById('mtNotes').value.trim();
+          const waMsg = encodeURIComponent(
+            `Hello Shiv / Clarivo Medical Tourism Desk,\n\n` +
+            `Name: ${name}\nCountry/Region: ${country}\nEnquiry Type: ${enquiryType}\nSpeciality: ${spec}\nContact: ${contact}` +
+            (notes ? `\nNotes: ${notes}` : '')
+          );
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending Enquiry...';
+
+          try {
+            const res = await fetch('https://formsubmit.co/ajax/shiv@clarivoadvisory.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                _subject: `Medical Tourism Lead (${enquiryType}): ${name} (${country})`,
+                _template: 'table',
+                Name: name,
+                Country_Region: country,
+                Enquiry_Type: enquiryType,
+                Speciality: spec,
+                Contact_WhatsApp_Email: contact,
+                Medical_Notes: notes || 'N/A'
+              })
+            });
+            if (!res.ok) throw new Error('Email service error');
+            statusBox.style.display = 'block';
+            statusBox.style.background = '#ecfdf5';
+            statusBox.style.border = '1px solid #a7f3d0';
+            statusBox.style.color = '#065f46';
+            statusBox.innerHTML = `<strong>Thank you, ${name}.</strong> Your enquiry has been sent to <strong>shiv@clarivoadvisory.com</strong>.<br><a href="https://wa.me/917600048237?text=${waMsg}" target="_blank" rel="noopener" style="color:#0f766e;font-weight:700;text-decoration:underline;">Also send directly on WhatsApp →</a>`;
+            form.reset();
+          } catch (err) {
+            statusBox.style.display = 'block';
+            statusBox.style.background = '#fffbeb';
+            statusBox.style.border = '1px solid #fde68a';
+            statusBox.style.color = '#92400e';
+            statusBox.innerHTML = `Could not reach the email server right now. <a href="https://wa.me/917600048237?text=${waMsg}" target="_blank" rel="noopener" style="color:#b45309;font-weight:700;text-decoration:underline;">Click here to send directly via WhatsApp →</a>`;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Enquiry to Shiv Kumar';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

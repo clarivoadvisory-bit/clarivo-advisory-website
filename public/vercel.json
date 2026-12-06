@@ -3,12 +3,12 @@
   "trailingSlash": true,
   "rewrites": [
     {
-      "source": "/cortex-markets",
-      "destination": "/cortex-markets/index.html"
+      "source": "/medical-tourism",
+      "destination": "/medical-tourism/index.html"
     },
     {
-      "source": "/cortex-markets/",
-      "destination": "/cortex-markets/index.html"
+      "source": "/medical-tourism/",
+      "destination": "/medical-tourism/index.html"
     },
     {
       "source": "/pharmaceutical-nutraceutical",

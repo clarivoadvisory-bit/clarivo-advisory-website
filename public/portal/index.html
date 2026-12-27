@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLARIVO Advisory — Client Paper Portal</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #172033;
+      --border: #24324a;
+      --text: #e5edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    .banner { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .brand h1 { font-size: 20px; letter-spacing: 0.4px; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+    .pill-green { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .pill-blue { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .pill-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .pill-muted { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .btn { background: var(--accent); color: #062134; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn:hover { opacity: 0.92; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    input, select { background: var(--card-2); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 14px; width: 100%; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .login-box { max-width: 420px; margin: 72px auto; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .kpi { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .pos { color: #4ade80; } .neg { color: #f87171; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    .controls > div { min-width: 190px; }
+    .hidden { display: none; }
+    .err { color: #fca5a5; font-size: 13px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loginView" class="card login-box">
+      <h1 style="font-size:20px; margin-bottom:6px;">CLARIVO Advisory Portal</h1>
+      <p class="muted" style="margin-bottom:16px;">Read-only Paper Simulation Demo. Zero strategy code is sent to this browser. Live broker trading is locked.</p>
+      <div style="margin-bottom:12px;">
+        <label>Client Email</label>
+        <input id="emailInput" type="email" value="demo@clarivoadvisory.com" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Password</label>
+        <input id="passInput" type="password" placeholder="Enter portal password" />
+      </div>
+      <button class="btn" style="width:100%;" onclick="doLogin()">Sign In to Paper Portal</button>
+      <div id="loginErr" class="err"></div>
+    </div>
+
+    <div id="appView" class="hidden">
+      <div class="topbar">
+        <div class="brand">
+          <h1>CLARIVO Advisory — Client Portal</h1>
+          <span id="metaLine">Loading...</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="pill pill-green">PAPER ONLY • ZERO ORDERS</span>
+          <button class="btn-ghost" onclick="doLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div id="disclaimer" class="banner"></div>
+
+      <div class="card">
+        <div class="controls">
+          <div style="flex:1;">
+            <div class="muted">Today's Schedule</div>
+            <div id="dayHeadline" style="font-size:18px; font-weight:700; margin-top:4px;"></div>
+            <div id="nextFocus" class="muted" style="margin-top:2px;"></div>
+          </div>
+          <div>
+            <label>Virtual Equity (INR)</label>
+            <select id="veSelect" onchange="loadOverview()">
+              <option value="150000">₹1,50,000 (Base)</option>
+              <option value="300000" selected>₹3,00,000 (Recommended)</option>
+              <option value="500000">₹5,00,000</option>
+              <option value="1000000">₹10,00,000</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn-ghost" onclick="loadOverview()">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-size:16px; margin:18px 0 10px;">Active Paper Strategies</h2>
+      <div id="strategyGrid" class="grid"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2 style="font-size:16px; margin-bottom:10px;">Broker Integration Status (Client Selection)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Broker</th><th>Status</th><th>API Cost</th><th>Auth Method</th><th>Best For</th></tr>
+            </thead>
+            <tbody id="brokerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px; margin-bottom:10px;">Recent Closed Paper Trades (OHLO-02 Live Log)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Net P&amp;L</th><th>Reason</th><th>Timestamp</th></tr>
+            </thead>
+            <tbody id="tradeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "/portal"; // Proxied via vercel.json to Google Cloud Mumbai backend (HTTPS padlock, zero mixed content)
+    const tokenKey = "clarivo_portal_token";
+
+    function fmtINR(v) {
+      const n = Number(v || 0);
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+    }
+    function showLogin() {
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    async function doLogin() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passInput").value;
+      const err = document.getElementById("loginErr");
+      err.textContent = "";
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) { err.textContent = data.detail || "Login failed"; return; }
+        localStorage.setItem(tokenKey, data.token);
+        showApp();
+        loadOverview();
+      } catch (e) {
+        err.textContent = "Network error connecting to portal API.";
+      }
+    }
+
+    async function doLogout() {
+      const t = localStorage.getItem(tokenKey);
+      if (t) {
+        await fetch(`${API_BASE}/api/logout`, { method: "POST", headers: { Authorization: `Bearer ${t}` } }).catch(() => {});
+      }
+      localStorage.removeItem(tokenKey);
+      showLogin();
+    }
+
+    async function loadOverview() {
+      const t = localStorage.getItem(tokenKey);
+      if (!t) return showLogin();
+      const ve = document.getElementById("veSelect").value;
+      const res = await fetch(`${API_BASE}/api/overview?virtual_equity=${ve}`, {
+        headers: { Authorization: `Bearer ${t}` }
+      });
+      if (res.status === 401) { localStorage.removeItem(tokenKey); return showLogin(); }
+      const d = await res.json();
+      document.getElementById("metaLine").textContent = `${d.client_email} • ${d.server_time_ist}`;
+      document.getElementById("disclaimer").textContent = d.disclaimer;
+      document.getElementById("dayHeadline").textContent = d.day_headline;
+      document.getElementById("nextFocus").textContent = d.next_focus;
+
+      const sg = document.getElementById("strategyGrid");
+      sg.innerHTML = d.strategies.map(s => {
+        const pnl = Number(s.metrics.scaled_net_pnl_inr || 0);
+        const cls = pnl > 0 ? "pos" : pnl < 0 ? "neg" : "";
+        const activePill = s.active_today ? `<span class="pill pill-blue">ACTIVE TODAY</span>` : `<span class="pill pill-muted">STANDBY</span>`;
+        const capNote = s.allocation.capped ? " (capped)" : "";
+        return `
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:start;">
+              <div>
+                <div style="font-weight:700; font-size:16px;">${s.client_name}</div>
+                <div class="muted">${s.category} • ${s.schedule_label}</div>
+              </div>
+              ${activePill}
+            </div>
+            <div style="margin:12px 0;">
+              <span class="pill pill-amber">${s.status_badge}</span>
+              <span class="pill pill-muted">${s.allocation.recommended_sets}x set${capNote}</span>
+            </div>
+            <div class="muted" style="margin-bottom:10px;">${s.summary}</div>
+            <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between;">
+              <div><div class="muted">Scaled Paper P&amp;L</div><div class="kpi ${cls}">${fmtINR(pnl)}</div></div>
+              <div style="text-align:right;"><div class="muted">ROI on Virtual Eq.</div><div class="kpi ${cls}">${s.metrics.scaled_roi_pct}%</div></div>
+            </div>
+            <div class="muted" style="margin-top:10px; font-size:12px;">${s.backtest_note}</div>
+          </div>`;
+      }).join("");
+
+      const bb = document.getElementById("brokerBody");
+      bb.innerHTML = d.brokers.map(b => {
+        const pillCls = b.status.includes("CONNECTED") || b.status.includes("VERIFIED") ? "pill-green" : b.status.includes("PLANNED") ? "pill-blue" : "pill-muted";
+        return `<tr>
+          <td><strong>${b.name}</strong></td>
+          <td><span class="pill ${pillCls}">${b.status_label}</span></td>
+          <td>${b.api_cost}</td>
+          <td>${b.auth_mode}</td>
+          <td class="muted">${b.best_for}</td>
+        </tr>`;
+      }).join("");
+
+      const tb = document.getElementById("tradeBody");
+      if (!d.recent_trades || !d.recent_trades.length) {
+        tb.innerHTML = `<tr><td colspan="7" class="muted">No closed paper trades logged yet.</td></tr>`;
+      } else {
+        tb.innerHTML = d.recent_trades.map(tr => {
+          const cls = tr.net_pnl_inr >= 0 ? "pos" : "neg";
+          return `<tr>
+            <td>${tr.symbol}</td>
+            <td>${tr.qty}</td>
+            <td>₹${tr.entry_price ?? "-"}</td>
+            <td>₹${tr.exit_price ?? "-"}</td>
+            <td class="${cls}">${fmtINR(tr.net_pnl_inr)}</td>
+            <td>${tr.reason}</td>
+            <td class="muted">${tr.timestamp}</td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
+    if (localStorage.getItem(tokenKey)) {
+      showApp();
+      loadOverview();
+    }
+  </script>
+</body>
+</html>

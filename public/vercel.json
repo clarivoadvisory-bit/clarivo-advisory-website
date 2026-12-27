@@ -1,7 +1,15 @@
-﻿{
+{
   "cleanUrls": true,
   "trailingSlash": true,
-  "rewrites": [ { "source": "/privacy", "destination": "/privacy/index.html" }, { "source": "/privacy/", "destination": "/privacy/index.html" },
+  "rewrites": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
+    },
     {
       "source": "/medical-tourism",
       "destination": "/medical-tourism/index.html"
@@ -25,7 +33,18 @@
     {
       "source": "/web-development/",
       "destination": "/web-development/index.html"
+    },
+    {
+      "source": "/portal/api/:path*",
+      "destination": "http://8.234.122.242/api/:path*"
+    },
+    {
+      "source": "/portal",
+      "destination": "/portal/index.html"
+    },
+    {
+      "source": "/portal/",
+      "destination": "/portal/index.html"
     }
   ]
 }
-

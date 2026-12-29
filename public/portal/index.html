@@ -3,76 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLARIVO Advisory — Client Paper Portal</title>
+  <title>CLARIVO Advisory — Client Strategy Portal</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #172033;
-      --border: #24324a;
-      --text: #e5edf7;
-      --muted: #93a4bd;
+      --bg: #070d1a;
+      --card: #0f172a;
+      --card-2: #162238;
+      --border: #22324d;
+      --text: #eef2f7;
+      --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-dark: #0284c7;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-    .banner { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
-    .topbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .brand h1 { font-size: 20px; letter-spacing: 0.4px; }
+    body { background: radial-gradient(circle at top right, #0e1c36, var(--bg) 52%); color: var(--text); min-height: 100vh; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 22px 16px 56px; }
+    .banner { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.38); color: #fcd34d; padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px; line-height: 1.45; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .brand h1 { font-size: 21px; letter-spacing: 0.3px; }
     .brand span { color: var(--muted); font-size: 12px; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
-    .pill-green { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
-    .pill-blue { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-    .pill-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
-    .pill-muted { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .btn { background: var(--accent); color: #062134; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .btn:hover { opacity: 0.92; }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
-    input, select { background: var(--card-2); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 14px; width: 100%; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .login-box { max-width: 420px; margin: 72px auto; }
-    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
-    .kpi { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .pill-green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .pill-blue { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .pill-amber { background: rgba(245,158,11,0.14); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .pill-muted { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.24); }
+    .card { background: rgba(15,23,42,0.92); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 15px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .step-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .step-num { color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+    .btn { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #041926; border: none; padding: 11px 16px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn:hover { opacity: 0.94; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 9px; cursor: pointer; font-size: 13px; }
+    input, select { background: var(--card-2); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 9px; font-size: 14px; width: 100%; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .login-box { max-width: 440px; margin: 64px auto; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .kpi { font-size: 20px; font-weight: 700; margin-top: 3px; }
     .pos { color: #4ade80; } .neg { color: #f87171; }
+    .bullet-list { list-style: none; margin: 10px 0 12px; padding: 0; }
+    .bullet-list li { font-size: 12.5px; color: #cbd5e1; margin-bottom: 5px; padding-left: 16px; position: relative; }
+    .bullet-list li::before { content: "•"; color: var(--accent); position: absolute; left: 4px; font-weight: 900; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; font-size: 12px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-    .controls > div { min-width: 190px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+    .controls > div { min-width: 195px; }
     .hidden { display: none; }
     .err { color: #fca5a5; font-size: 13px; margin-top: 10px; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 20px 0 10px; }
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="loginView" class="card login-box">
-      <h1 style="font-size:20px; margin-bottom:6px;">CLARIVO Advisory Portal</h1>
-      <p class="muted" style="margin-bottom:16px;">Read-only Paper Simulation Demo. Zero strategy code is sent to this browser. Live broker trading is locked.</p>
+      <div style="margin-bottom:8px;"><span class="pill pill-blue">CLARIVO ADVISORY</span></div>
+      <h1 style="font-size:22px; margin-bottom:6px;">Client Strategy Portal</h1>
+      <p class="muted" style="margin-bottom:18px;">Sign in to explore our systematic intraday and weekly index options frameworks using risk-free Virtual Equity simulation. Proprietary strategy code remains strictly protected server-side.</p>
       <div style="margin-bottom:12px;">
         <label>Client Email</label>
         <input id="emailInput" type="email" value="demo@clarivoadvisory.com" />
       </div>
-      <div style="margin-bottom:14px;">
+      <div style="margin-bottom:15px;">
         <label>Password</label>
-        <input id="passInput" type="password" placeholder="Enter portal password" />
+        <input id="passInput" type="password" placeholder="Enter your portal password" />
       </div>
-      <button class="btn" style="width:100%;" onclick="doLogin()">Sign In to Paper Portal</button>
+      <button class="btn" style="width:100%;" onclick="doLogin()">Sign In to Paper Simulation</button>
+      <p class="muted" style="margin-top:14px; font-size:12px;">Paper simulation only • Zero live broker orders • Educational demo</p>
       <div id="loginErr" class="err"></div>
     </div>
 
     <div id="appView" class="hidden">
       <div class="topbar">
         <div class="brand">
-          <h1>CLARIVO Advisory — Client Portal</h1>
+          <h1>CLARIVO Advisory — Client Strategy Portal</h1>
           <span id="metaLine">Loading...</span>
         </div>
-        <div style="display:flex; gap:8px; align-items:center;">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="pill pill-green">PAPER ONLY • ZERO ORDERS</span>
           <button class="btn-ghost" onclick="doLogout()">Logout</button>
         </div>
@@ -80,45 +91,62 @@
 
       <div id="disclaimer" class="banner"></div>
 
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">Step 1 • Authenticate</div>
+          <div style="font-size:13px; color:#e2e8f0;">Private client access with zero strategy code exposed to your browser.</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 2 • Select Virtual Equity</div>
+          <div style="font-size:13px; color:#e2e8f0;">Choose your simulated capital below to view scaled sets, margin estimates, and 1% risk budget.</div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 3 • Monitor Weekly Desk</div>
+          <div style="font-size:13px; color:#e2e8f0;">Track today's active strategy, weekly schedule, and broker integration roadmap.</div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="controls">
           <div style="flex:1;">
-            <div class="muted">Today's Schedule</div>
+            <div class="muted">Active Session Outlook</div>
             <div id="dayHeadline" style="font-size:18px; font-weight:700; margin-top:4px;"></div>
             <div id="nextFocus" class="muted" style="margin-top:2px;"></div>
+            <div id="feedBadge" style="margin-top:8px;"></div>
           </div>
           <div>
-            <label>Virtual Equity (INR)</label>
+            <label>Select Virtual Equity (INR)</label>
             <select id="veSelect" onchange="loadOverview()">
               <option value="150000">₹1,50,000 (Base)</option>
               <option value="300000" selected>₹3,00,000 (Recommended)</option>
               <option value="500000">₹5,00,000</option>
               <option value="1000000">₹10,00,000</option>
+              <option value="2500000">₹25,00,000 (HNI Desk)</option>
             </select>
           </div>
           <div>
-            <button class="btn-ghost" onclick="loadOverview()">Refresh</button>
+            <button class="btn-ghost" onclick="loadOverview()">Refresh View</button>
           </div>
         </div>
       </div>
 
-      <h2 style="font-size:16px; margin:18px 0 10px;">Active Paper Strategies</h2>
+      <h2 class="section-title">Clarivo Systematic Strategy Suite</h2>
       <div id="strategyGrid" class="grid"></div>
 
       <div class="card" style="margin-top:16px;">
-        <h2 style="font-size:16px; margin-bottom:10px;">Broker Integration Status (Client Selection)</h2>
+        <h2 style="font-size:16px; margin-bottom:10px;">Weekly Deployment Schedule (IST)</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Broker</th><th>Status</th><th>API Cost</th><th>Auth Method</th><th>Best For</th></tr>
+              <tr><th>Day</th><th>Scheduled Strategy</th><th>Desk Mode</th></tr>
             </thead>
-            <tbody id="brokerBody"></tbody>
+            <tbody id="scheduleBody"></tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <h2 style="font-size:16px; margin-bottom:10px;">Recent Closed Paper Trades (OHLO-02 Live Log)</h2>
+        <h2 style="font-size:16px; margin-bottom:10px;">Session Activity Log (Current Paper Week)</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -128,16 +156,28 @@
           </table>
         </div>
       </div>
+
+      <div class="card">
+        <h2 style="font-size:16px; margin-bottom:10px;">Supported &amp; Planned Broker Ecosystem</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Broker</th><th>Status</th><th>API Cost</th><th>Auth Method</th><th>Best For</th></tr>
+            </thead>
+            <tbody id="brokerBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const API_BASE = "https://8.234.122.242.sslip.io"; // Free Let's Encrypt HTTPS on Google Cloud Mumbai backend
+    const API_BASE = "https://8.234.122.242.sslip.io";
     const tokenKey = "clarivo_portal_token";
 
     function fmtINR(v) {
       const n = Number(v || 0);
-      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     }
 
     function showApp() {
@@ -166,7 +206,7 @@
         showApp();
         loadOverview();
       } catch (e) {
-        err.textContent = "Network error connecting to portal API.";
+        err.textContent = "Unable to connect to Clarivo server. Please try again.";
       }
     }
 
@@ -192,37 +232,46 @@
       document.getElementById("disclaimer").textContent = d.disclaimer;
       document.getElementById("dayHeadline").textContent = d.day_headline;
       document.getElementById("nextFocus").textContent = d.next_focus;
+      document.getElementById("feedBadge").innerHTML = `<span class="pill pill-blue">${d.feed_status || "Clean Paper Week"}</span>`;
 
-      const sg = document.getElementById("strategyGrid");
-      sg.innerHTML = d.strategies.map(s => {
+      document.getElementById("strategyGrid").innerHTML = d.strategies.map(s => {
         const pnl = Number(s.metrics.scaled_net_pnl_inr || 0);
         const cls = pnl > 0 ? "pos" : pnl < 0 ? "neg" : "";
-        const activePill = s.active_today ? `<span class="pill pill-blue">ACTIVE TODAY</span>` : `<span class="pill pill-muted">STANDBY</span>`;
+        const activePill = s.active_today ? `<span class="pill pill-blue">SCHEDULED TODAY</span>` : `<span class="pill pill-muted">STANDBY</span>`;
         const capNote = s.allocation.capped ? " (capped)" : "";
+        const bullets = (s.highlights || []).map(h => `<li>${h}</li>`).join("");
         return `
-          <div class="card" style="margin-bottom:0;">
+          <div class="card" style="margin-bottom:0; display:flex; flex-direction:column;">
             <div style="display:flex; justify-content:space-between; gap:8px; align-items:start;">
               <div>
-                <div style="font-weight:700; font-size:16px;">${s.client_name}</div>
+                <div style="font-weight:700; font-size:17px;">${s.client_name}</div>
                 <div class="muted">${s.category} • ${s.schedule_label}</div>
               </div>
               ${activePill}
             </div>
-            <div style="margin:12px 0;">
+            <div style="margin:12px 0 8px; display:flex; flex-wrap:wrap; gap:6px;">
               <span class="pill pill-amber">${s.status_badge}</span>
-              <span class="pill pill-muted">${s.allocation.recommended_sets}x set${capNote}</span>
+              <span class="pill pill-muted">${s.allocation.recommended_sets}x allocation${capNote}</span>
             </div>
-            <div class="muted" style="margin-bottom:10px;">${s.summary}</div>
-            <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between;">
-              <div><div class="muted">Scaled Paper P&amp;L</div><div class="kpi ${cls}">${fmtINR(pnl)}</div></div>
-              <div style="text-align:right;"><div class="muted">ROI on Virtual Eq.</div><div class="kpi ${cls}">${s.metrics.scaled_roi_pct}%</div></div>
+            <div class="muted">${s.summary}</div>
+            <ul class="bullet-list">${bullets}</ul>
+            <div class="kpi-row">
+              <div><div class="muted">Est. Margin Budget</div><div class="kpi">${fmtINR(s.allocation.estimated_margin_inr)}</div></div>
+              <div><div class="muted">1% Risk Budget</div><div class="kpi">${fmtINR(s.allocation.estimated_1pct_risk_inr)}</div></div>
             </div>
-            <div class="muted" style="margin-top:10px; font-size:12px;">${s.backtest_note}</div>
+            <div class="kpi-row">
+              <div><div class="muted">Current Week Paper P&amp;L</div><div class="kpi ${cls}">${fmtINR(pnl)}</div></div>
+              <div><div class="muted">ROI on Virtual Eq.</div><div class="kpi ${cls}">${s.metrics.scaled_roi_pct}%</div></div>
+            </div>
+            <div class="muted" style="margin-top:10px; font-size:12px;">${s.risk_profile} • ${s.validation_note}</div>
           </div>`;
       }).join("");
 
-      const bb = document.getElementById("brokerBody");
-      bb.innerHTML = d.brokers.map(b => {
+      document.getElementById("scheduleBody").innerHTML = (d.weekly_schedule || []).map(w => `
+        <tr><td><strong>${w.day}</strong></td><td>${w.active}</td><td><span class="pill pill-muted">${w.mode}</span></td></tr>
+      `).join("");
+
+      document.getElementById("brokerBody").innerHTML = d.brokers.map(b => {
         const pillCls = b.status.includes("CONNECTED") || b.status.includes("VERIFIED") ? "pill-green" : b.status.includes("PLANNED") ? "pill-blue" : "pill-muted";
         return `<tr>
           <td><strong>${b.name}</strong></td>
@@ -235,7 +284,7 @@
 
       const tb = document.getElementById("tradeBody");
       if (!d.recent_trades || !d.recent_trades.length) {
-        tb.innerHTML = `<tr><td colspan="7" class="muted">No closed paper trades logged yet.</td></tr>`;
+        tb.innerHTML = `<tr><td colspan="7" class="muted">Clean slate for this trading week — verified live paper entries will appear here automatically once synced.</td></tr>`;
       } else {
         tb.innerHTML = d.recent_trades.map(tr => {
           const cls = tr.net_pnl_inr >= 0 ? "pos" : "neg";

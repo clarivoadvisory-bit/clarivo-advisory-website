@@ -7,21 +7,41 @@
   <style>
     :root {
       --bg: #070d1a;
-      --card: #0f172a;
+      --bg-glow: #0e1c36;
+      --card: rgba(15, 23, 42, 0.92);
       --card-2: #162238;
       --border: #22324d;
       --text: #eef2f7;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --banner-bg: rgba(245,158,11,0.10);
+      --banner-border: rgba(245,158,11,0.38);
+      --banner-text: #fcd34d;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-glow: #e2ecf9;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --border: #d5dfec;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #52627a;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --banner-bg: #fff8e6;
+      --banner-border: #f5c15d;
+      --banner-text: #8a5300;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: radial-gradient(circle at top right, #0e1c36, var(--bg) 52%); color: var(--text); min-height: 100vh; }
+    body { background: radial-gradient(circle at top right, var(--bg-glow), var(--bg) 52%); color: var(--text); min-height: 100vh; transition: background 0.2s, color 0.2s; }
     .container { max-width: 1160px; margin: 0 auto; padding: 22px 16px 56px; }
-    .banner { background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.38); color: #fcd34d; padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px; line-height: 1.45; }
+    .banner { background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--banner-text); padding: 11px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 18px; line-height: 1.45; }
     .topbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .brand h1 { font-size: 21px; letter-spacing: 0.3px; }
     .brand span { color: var(--muted); font-size: 12px; }
@@ -30,7 +50,7 @@
     .pill-blue { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
     .pill-amber { background: rgba(245,158,11,0.14); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
     .pill-muted { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.24); }
-    .card { background: rgba(15,23,42,0.92); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 15px; }
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .step-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
@@ -45,7 +65,7 @@
     .kpi { font-size: 20px; font-weight: 700; margin-top: 3px; }
     .pos { color: #4ade80; } .neg { color: #f87171; }
     .bullet-list { list-style: none; margin: 10px 0 12px; padding: 0; }
-    .bullet-list li { font-size: 12.5px; color: #cbd5e1; margin-bottom: 5px; padding-left: 16px; position: relative; }
+    .bullet-list li { font-size: 12.5px; color: var(--text-soft); margin-bottom: 5px; padding-left: 16px; position: relative; }
     .bullet-list li::before { content: "•"; color: var(--accent); position: absolute; left: 4px; font-weight: 900; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
@@ -61,7 +81,10 @@
 <body>
   <div class="container">
     <div id="loginView" class="card login-box">
-      <div style="margin-bottom:8px;"><span class="pill pill-blue">CLARIVO ADVISORY</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="pill pill-blue">CLARIVO ADVISORY</span>
+        <button class="btn-ghost" style="padding:5px 10px; font-size:12px;" onclick="toggleTheme()" id="themeBtnLogin">Light Mode</button>
+      </div>
       <h1 style="font-size:22px; margin-bottom:6px;">Client Strategy Portal</h1>
       <p class="muted" style="margin-bottom:18px;">Sign in to explore our systematic intraday and weekly index options frameworks using risk-free Virtual Equity simulation. Proprietary strategy code remains strictly protected server-side.</p>
       <div style="margin-bottom:12px;">
@@ -85,6 +108,7 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span class="pill pill-green">PAPER ONLY • ZERO ORDERS</span>
+          <button class="btn-ghost" onclick="toggleTheme()" id="themeBtnApp">Light Mode</button>
           <button class="btn-ghost" onclick="doLogout()">Logout</button>
         </div>
       </div>
@@ -94,15 +118,15 @@
       <div class="steps-grid">
         <div class="step-box">
           <div class="step-num">Step 1 • Authenticate</div>
-          <div style="font-size:13px; color:#e2e8f0;">Private client access with zero strategy code exposed to your browser.</div>
+          <div style="font-size:13px; color:var(--text-soft);">Private client access with zero strategy code exposed to your browser.</div>
         </div>
         <div class="step-box">
           <div class="step-num">Step 2 • Select Virtual Equity</div>
-          <div style="font-size:13px; color:#e2e8f0;">Choose your simulated capital below to view scaled sets, margin estimates, and 1% risk budget.</div>
+          <div style="font-size:13px; color:var(--text-soft);">Choose your simulated capital below to view scaled sets, margin estimates, and 1% risk budget.</div>
         </div>
         <div class="step-box">
           <div class="step-num">Step 3 • Monitor Weekly Desk</div>
-          <div style="font-size:13px; color:#e2e8f0;">Track today's active strategy, weekly schedule, and broker integration roadmap.</div>
+          <div style="font-size:13px; color:var(--text-soft);">Track today's active strategy, weekly schedule, and broker integration roadmap.</div>
         </div>
       </div>
 
@@ -174,6 +198,26 @@
   <script>
     const API_BASE = "https://8.234.122.242.sslip.io";
     const tokenKey = "clarivo_portal_token";
+    const themeKey = "clarivo_portal_theme";
+
+    function applyTheme(theme) {
+      const mode = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      const label = mode === "light" ? "Dark Mode" : "Light Mode";
+      const b1 = document.getElementById("themeBtnLogin");
+      const b2 = document.getElementById("themeBtnApp");
+      if (b1) b1.textContent = label;
+      if (b2) b2.textContent = label;
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const nxt = cur === "light" ? "dark" : "light";
+      localStorage.setItem(themeKey, nxt);
+      applyTheme(nxt);
+    }
+
+    applyTheme(localStorage.getItem(themeKey) || "dark");
 
     function fmtINR(v) {
       const n = Number(v || 0);

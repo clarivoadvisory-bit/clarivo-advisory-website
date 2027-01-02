@@ -154,7 +154,15 @@
         </div>
       </div>
 
-      <h2 class="section-title">Clarivo Systematic Strategy Suite</h2>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin:20px 0 10px;">
+        <h2 class="section-title" style="margin:0;">Clarivo Systematic Strategy Suite</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-ghost" id="mktBtnINDIA" onclick="setMarket('INDIA')" style="font-weight:700;">India Market (NSE • INR)</button>
+          <button class="btn-ghost" id="mktBtnUS" onclick="setMarket('US')" style="font-weight:700;">USA Market (IBKR • USD)</button>
+          <button class="btn-ghost" id="mktBtnALL" onclick="setMarket('ALL')" style="font-weight:700;">All Markets</button>
+        </div>
+      </div>
+      <div id="marketNote" class="muted" style="margin-bottom:10px;"></div>
       <div id="strategyGrid" class="grid"></div>
 
       <div class="card" style="margin-top:16px;">
@@ -196,9 +204,28 @@
   </div>
 
   <script>
-    const API_BASE = "https://8.234.122.242.sslip.io";
+    const API_BASE = "";
     const tokenKey = "clarivo_portal_token";
     const themeKey = "clarivo_portal_theme";
+    let activeMarket = localStorage.getItem("clarivo_portal_market") || "INDIA";
+    let lastOverviewData = null;
+
+    function setMarket(mkt) {
+      activeMarket = mkt;
+      localStorage.setItem("clarivo_portal_market", mkt);
+      ["INDIA", "US", "ALL"].forEach(k => {
+        const el = document.getElementById("mktBtn" + k);
+        if (!el) return;
+        if (k === mkt) {
+          el.style.borderColor = "var(--accent)";
+          el.style.color = "var(--accent)";
+        } else {
+          el.style.borderColor = "var(--border)";
+          el.style.color = "var(--text)";
+        }
+      });
+      if (lastOverviewData) renderOverview(lastOverviewData);
+    }
 
     function applyTheme(theme) {
       const mode = theme === "light" ? "light" : "dark";
@@ -272,16 +299,38 @@
       });
       if (res.status === 401) { localStorage.removeItem(tokenKey); return showLogin(); }
       const d = await res.json();
+      lastOverviewData = d;
+      setMarket(activeMarket);
+    }
+
+    function renderOverview(d) {
       document.getElementById("metaLine").textContent = `${d.client_email} • ${d.server_time_ist}`;
       document.getElementById("disclaimer").textContent = d.disclaimer;
       document.getElementById("dayHeadline").textContent = d.day_headline;
       document.getElementById("nextFocus").textContent = d.next_focus;
       document.getElementById("feedBadge").innerHTML = `<span class="pill pill-blue">${d.feed_status || "Clean Paper Week"}</span>`;
 
-      document.getElementById("strategyGrid").innerHTML = d.strategies.map(s => {
+      const filteredStrats = (d.strategies || []).filter(s => {
+        const sm = s.market || "INDIA";
+        return activeMarket === "ALL" || sm === activeMarket;
+      });
+      const mNote = document.getElementById("marketNote");
+      if (mNote) {
+        if (activeMarket === "US") {
+          mNote.textContent = "USA Market View (IBKR TWS Paper 7497 • USD • ET) — Showing US exit rules: Limit TP 2.0%/SL 1.0% (OHLO) vs. Credit TP 50%/65% & 21-DTE cutoff (Range Income). Paper research only (FEMA/LRS safe).";
+        } else if (activeMarket === "INDIA") {
+          mNote.textContent = "India Market View (NSE • INR • IST) — Showing live-synced FYERS paper strategies & weekly/monthly sleeves.";
+        } else {
+          mNote.textContent = "Showing both India (NSE • INR) and USA (IBKR • USD) paper sleeves.";
+        }
+      }
+
+      document.getElementById("strategyGrid").innerHTML = filteredStrats.map(s => {
         const pnl = Number(s.metrics.scaled_net_pnl_inr || 0);
         const cls = pnl > 0 ? "pos" : pnl < 0 ? "neg" : "";
         const activePill = s.active_today ? `<span class="pill pill-blue">SCHEDULED TODAY</span>` : `<span class="pill pill-muted">STANDBY</span>`;
+        const mktPill = (s.market || "INDIA") === "US" ? `<span class="pill pill-blue">USA • USD</span>` : `<span class="pill pill-green">INDIA • INR</span>`;
+        const exitPill = s.exit_type ? `<span class="pill pill-muted">${s.exit_type}</span>` : "";
         const capNote = s.allocation.capped ? " (capped)" : "";
         const bullets = (s.highlights || []).map(h => `<li>${h}</li>`).join("");
         return `
@@ -294,7 +343,9 @@
               ${activePill}
             </div>
             <div style="margin:12px 0 8px; display:flex; flex-wrap:wrap; gap:6px;">
+              ${mktPill}
               <span class="pill pill-amber">${s.status_badge}</span>
+              ${exitPill}
               <span class="pill pill-muted">${s.allocation.recommended_sets}x allocation${capNote}</span>
             </div>
             <div class="muted">${s.summary}</div>
@@ -327,17 +378,25 @@
       }).join("");
 
       const tb = document.getElementById("tradeBody");
-      if (!d.recent_trades || !d.recent_trades.length) {
-        tb.innerHTML = `<tr><td colspan="7" class="muted">Clean slate for this trading week — verified live paper entries will appear here automatically once synced.</td></tr>`;
+      const filteredTrades = (d.recent_trades || []).filter(tr => {
+        const tm = (tr.market || (String(tr.strategy || "").toUpperCase().includes("US") ? "US" : "INDIA"));
+        return activeMarket === "ALL" || tm === activeMarket;
+      });
+      if (!filteredTrades.length) {
+        const msg = activeMarket === "US"
+          ? "No cloud-synced US trades yet — run START_US_IBKR_LAB.bat locally with TWS Paper (port 7497) during US hours."
+          : "Clean slate for this trading week — verified live paper entries will appear here automatically once synced.";
+        tb.innerHTML = `<tr><td colspan="7" class="muted">${msg}</td></tr>`;
       } else {
-        tb.innerHTML = d.recent_trades.map(tr => {
+        tb.innerHTML = filteredTrades.map(tr => {
           const cls = tr.net_pnl_inr >= 0 ? "pos" : "neg";
+          const cur = (tr.market === "US") ? "$" : "₹";
           return `<tr>
             <td>${tr.symbol}</td>
             <td>${tr.qty}</td>
-            <td>₹${tr.entry_price ?? "-"}</td>
-            <td>₹${tr.exit_price ?? "-"}</td>
-            <td class="${cls}">${fmtINR(tr.net_pnl_inr)}</td>
+            <td>${cur}${tr.entry_price ?? "-"}</td>
+            <td>${cur}${tr.exit_price ?? "-"}</td>
+            <td class="${cls}">${cur === "$" ? "$" + Number(tr.net_pnl_inr || 0).toFixed(2) : fmtINR(tr.net_pnl_inr)}</td>
             <td>${tr.reason}</td>
             <td class="muted">${tr.timestamp}</td>
           </tr>`;
